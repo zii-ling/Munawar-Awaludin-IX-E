@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kebebasan</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&display=swap');
+
+body {
+  margin: 0;
+  overflow: hidden;
+  height: 100vh;
+  background: black;
+  color: white;
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+/* Animasi latar glitch */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* Teks utama */
+h1 {
+  text-align: center;
+  font-size: 120px;
+  margin-top: 100px;
+  color: #ff0000;
+  text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+  animation: glitchText 3s infinite;
+}
+
+@keyframes glitchText {
+  0% { transform: skew(0deg); text-shadow: 2px 2px red, -2px -2px cyan; }
+  25% { transform: skew(3deg); text-shadow: -3px 2px lime, 3px -2px magenta; }
+  50% { transform: skew(-3deg); text-shadow: 3px -3px yellow, -3px 3px blue; }
+  100% { transform: skew(0deg); text-shadow: 2px 2px red, -2px -2px cyan; }
+}
+
+/* Subjudul */
+p {
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 22px;
+  color: #ccc;
+  margin-top: -15px;
+  animation: flicker 3s infinite alternate;
+}
+
+@keyframes flicker {
+  0%,100% { opacity: 1; text-shadow: 0 0 15px red; }
+  50% { opacity: 0.3; text-shadow: none; }
+}
+
+/* Tombol brutal */
+button {
+  display: block;
+  margin: 80px auto;
+  padding: 20px 50px;
+  border: 2px solid white;
+  background: transparent;
+  color: white;
+  font-size: 20px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, red, yellow, blue);
+  transition: 0.4s;
+  z-index: -1;
+}
+
+button:hover::before {
+  left: 0;
+}
+
+button:hover {
+  transform: scale(1.1) rotate(2deg);
+  box-shadow: 0 0 25px red;
+  color: black;
+}
+
+/* Teks random */
+.random-text {
+  position: absolute;
+  font-family: 'Share Tech Mono', monospace;
+  color: rgba(255,255,255,0.1);
+  font-size: 26px;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  to { transform: translateY(-100vh) rotate(720deg); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+  <canvas id="bg"></canvas>
+  <h1>KEBEBASAN</h1>
+  <p>Hancurkan Moral, ekspresikan kegilaan mu.</p>
+  <button onclick="location.reload()">RESET LUBANG BOOL😦</button>
+
+  <script>
+    // animasi matrix glitch
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    const chars = '01█▓▒░<>/*-+#?!';
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const drops = Array.from({ length: columns }).fill(1);
+
+    function draw() {
+      ctx.fillStyle = 'rgba(0,0,0,0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#ff0000';
+      ctx.font = fontSize + 'px monospace';
+
+      drops.forEach((y, i) => {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * fontSize, y * fontSize);
+        if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      });
+    }
+    setInterval(draw, 40);
+
+    // teks acak bergerak
+    const kata = ['bebas','liar','tak terkendali','monarch','chaos','api','pikiran','gelap','sadar','mati'];
+    for (let i = 0; i < 25; i++) {
+      const span = document.createElement('span');
+      span.className = 'random-text';
+      span.textContent = kata[Math.floor(Math.random() * kata.length)];
+      span.style.left = Math.random() * window.innerWidth + 'px';
+      span.style.top = Math.random() * window.innerHeight + 'px';
+      span.style.animationDuration = 4 + Math.random() * 8 + 's';
+      document.body.appendChild(span);
+    }
+
+    // efek jejak api mouse
+    document.addEventListener('mousemove', e => {
+      const flame = document.createElement('div');
+      flame.style.position = 'fixed';
+      flame.style.left = e.pageX + 'px';
+      flame.style.top = e.pageY + 'px';
+      flame.style.width = '8px';
+      flame.style.height = '8px';
+      flame.style.background = 'red';
+      flame.style.borderRadius = '50%';
+      flame.style.boxShadow = '0 0 20px red';
+      flame.style.pointerEvents = 'none';
+      document.body.appendChild(flame);
+      setTimeout(() => flame.remove(), 300);
+    });
+  </script>
+</body>
+</html>

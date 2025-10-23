@@ -1,0 +1,14 @@
+.sosmed a i {
+  background: #1565c0;
+  color: white;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 50%;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+.sosmed a:hover i {
+  background: #0d47a1;
+}
